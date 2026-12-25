@@ -87,12 +87,14 @@
     "maxJobsPerCompany": {
       "title": "Max Jobs Returned per Company (0 = Unlimited)",
       "type": "integer",
+      "description": "Cap how many new matching jobs are delivered per company on each run (0 = no cap).",
       "minimum": 0,
       "default": 0
     },
     "maxTotalJobs": {
       "title": "Max Total Jobs Returned (0 = Unlimited)",
       "type": "integer",
+      "description": "Hard cap on total delivered jobs across all companies in a single run (0 = no cap).",
       "minimum": 0,
       "default": 0
     },
