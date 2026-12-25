@@ -1,0 +1,18 @@
+{
+  "name": "multi-ats-hiring-signal-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-proxy, official public JSON hiring-signal & delta monitor across Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee. Built for Clay, n8n, Make & MCP.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run_tests.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  },
+  "license": "MIT"
+}

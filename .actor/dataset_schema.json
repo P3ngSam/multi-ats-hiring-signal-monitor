@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Hiring Signals Overview",
+      "transformation": {
+        "fields": [
+          "ats",
+          "companyName",
+          "title",
+          "department",
+          "location",
+          "isRemote",
+          "salaryText",
+          "postedAt",
+          "isNew",
+          "applyUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ats": { "label": "ATS", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "department": { "label": "Department", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "isRemote": { "label": "Remote", "format": "boolean" },
+          "salaryText": { "label": "Salary", "format": "text" },
+          "postedAt": { "label": "Posted", "format": "date" },
+          "isNew": { "label": "New?", "format": "boolean" },
+          "applyUrl": { "label": "Apply", "format": "link" }
+        }
+      }
+    }
+  }
+}

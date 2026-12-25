@@ -1,0 +1,113 @@
+{
+  "title": "Multi-ATS Hiring Signal & Delta Monitor Input",
+  "description": "Pass any mix of career-page URLs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee) or shorthand like 'greenhouse:figma'. All filters run BEFORE any billable event is charged.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Companies (Career URLs or ats:slug)",
+      "type": "array",
+      "description": "List of company career-page URLs (auto-detected) or shorthand strings like 'greenhouse:figma', 'lever:ro', 'ashby:linear', 'workable:acme', 'smartrecruiters:Canva', 'recruitee:bunq'.",
+      "editor": "stringList",
+      "prefill": [
+        "https://boards.greenhouse.io/figma",
+        "https://jobs.ashbyhq.com/linear",
+        "https://jobs.lever.co/ro",
+        "https://careers.smartrecruiters.com/Canva",
+        "https://bunq.recruitee.com/"
+      ]
+    },
+    "onlyNewSinceLastRun": {
+      "title": "Only New Jobs Since Last Run (Delta Mode)",
+      "type": "boolean",
+      "description": "When enabled, saves seen job IDs in a persistent Apify Key-Value Store and outputs/bills ONLY brand-new postings on subsequent scheduled runs.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "Delta State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used when onlyNewSinceLastRun is true. Keep the same name across scheduled runs.",
+      "editor": "textfield",
+      "default": "ats-hiring-signal-state"
+    },
+    "titleInclude": {
+      "title": "Title Keywords (Include — Match Any)",
+      "type": "array",
+      "description": "Keep only jobs whose title contains at least one of these keywords (case-insensitive). Filtered-out jobs cost $0.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "titleExclude": {
+      "title": "Title Keywords (Exclude)",
+      "type": "array",
+      "description": "Drop jobs whose title contains any of these keywords (e.g. 'Intern', 'Junior').",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "departmentInclude": {
+      "title": "Department / Team Keywords (Include)",
+      "type": "array",
+      "description": "Keep only jobs matching any department/team keyword (e.g. 'Sales', 'Engineering', 'Marketing').",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "locationInclude": {
+      "title": "Location / Country Keywords (Include)",
+      "type": "array",
+      "description": "Keep only jobs whose location or country contains any keyword (e.g. 'United States', 'London', 'Remote').",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "remoteOnly": {
+      "title": "Remote Only",
+      "type": "boolean",
+      "description": "When true, return only jobs flagged as remote.",
+      "default": false
+    },
+    "minSalary": {
+      "title": "Minimum Annualized Salary (Filter)",
+      "type": "integer",
+      "description": "Optional floor (e.g. 120000). Drops jobs with no disclosed salary or salary below this threshold.",
+      "minimum": 0,
+      "default": 0
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Keep only jobs posted within the last N days (0 = no limit).",
+      "minimum": 0,
+      "default": 0
+    },
+    "includeDescription": {
+      "title": "Include Plain-Text Description Preview",
+      "type": "boolean",
+      "description": "Include up to 1,500 chars of cleaned plain-text description per job (off by default for slim Clay/n8n rows).",
+      "default": false
+    },
+    "maxJobsPerCompany": {
+      "title": "Max Jobs Returned per Company (0 = Unlimited)",
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "maxTotalJobs": {
+      "title": "Max Total Jobs Returned (0 = Unlimited)",
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "webhookUrl": {
+      "title": "Optional Webhook URL (n8n / Make / Clay / Slack)",
+      "type": "string",
+      "description": "POSTs up to the first 50 newly delivered jobs as JSON when totalDelivered > 0.",
+      "editor": "textfield"
+    },
+    "dryRun": {
+      "title": "Dry Run (Do Not Update Delta State)",
+      "type": "boolean",
+      "description": "Preview matching jobs without updating seen IDs in the delta state store.",
+      "default": false
+    }
+  },
+  "required": ["companies"]
+}

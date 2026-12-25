@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "multi-ats-hiring-signal-monitor",
+  "title": "Multi-ATS Hiring Signal & Delta Monitor (6 ATS, Clay/n8n/MCP)",
+  "description": "Monitor live job openings via official public JSON APIs across Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee. Filter BEFORE billing, deduplicate with onlyNewSinceLastRun, $0 on empty/failed runs.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
